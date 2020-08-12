@@ -45,15 +45,26 @@ sudo chmod u+s /usr/local/opt/docker-machine-driver-hyperkit/bin/docker-machine-
 ### Ingest-Core (InteliJ)
 #### Run Dependencies in Docker
 ```
-docker-compose up mongo, rabbitmq
+docker-compose up mongo rabbitmq
 ```
 #### Run Locally
 1. Add [Plugin](https://plugins.jetbrains.com/plugin/6317-lombok/) for [Project Lombok](https://projectlombok.org) 
 2. Edit Preferences: Preferences | Build, Execution, Deployment | Build Tools | Gradle
     1. Build and run using: **Gradle**
     2. Run tests using: **IntelliJ IDEA**
-3. [IntelliJ Configs](https://drive.google.com/open?id=10QiieJLj3WXylSIx6MOVyHTbnjB-lmpE)
-    1. SCHEMA_BASE_URI=https://schema.humancellatlas.org/
+3. Adjust IntelliJ Configuration
+    1. Create the following folder in IntelliJ under ingest-core project: .idea/runConfigurations.
+    2. Download [these XML configuration files](https://drive.google.com/open?id=10QiieJLj3WXylSIx6MOVyHTbnjB-lmpE) and put them into the folder you created in the previous step.
+
+        These are the environment variables these config files would set:
+        - SCHEMA_BASE_URI=https://schema.humancellatlas.org/
+        - GCP_PROJECT_WHITELIST=hca-dcp-production.iam.gserviceaccount.com,human-cell-atlas-travis-test.iam.gserviceaccount.com,broad-dsde-mint-dev.iam.gserviceaccount.com,broad-dsde-mint-test.iam.gserviceaccount.com,broad-dsde-mint-staging.iam.gserviceaccount.com
+        - AUTH_ISSUER=https://login.elixir-czech.org/oidc/
+        - SVC_AUTH_AUDIENCE=https://dev.data.humancellatlas.org/
+        - USR_AUTH_AUDIENCE=https://dev.data.humancellatlas.org/
+        - GCP_JWK_PROVIDER_BASE_URL=https://www.googleapis.com/service_accounts/v1/jwk/
+
+    3. Restart your IntelliJ IDEA.
 
 ### Ingest-Broker (PyCharm)
 #### Run in Docker
