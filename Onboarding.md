@@ -1,7 +1,6 @@
 # Ingest Developer Getting Started
 ![Ingest Overview Diagram](https://github.com/HumanCellAtlas/ingest-central/blob/master/ingest-overview.png?raw=true)
 ## Access
-
 * [ebi-ait Github organisation](https://github.com/ebi-ait) (set up 2-factor auth; install secret on machine)
     * Add developer to [hca-dev team](https://github.com/orgs/ebi-ait/teams/hca-dev)
 * [HumanCellAtlas Github organisation](https://github.com/HumanCellAtlas) (set up 2-factor auth; install secret on machine)
@@ -53,18 +52,73 @@ docker-compose up mongo rabbitmq
     1. Build and run using: **Gradle**
     2. Run tests using: **IntelliJ IDEA**
 3. Adjust IntelliJ Configuration
-    1. Create the following folder in IntelliJ under ingest-core project: .idea/runConfigurations.
-    2. Download [these XML configuration files](https://drive.google.com/open?id=10QiieJLj3WXylSIx6MOVyHTbnjB-lmpE) and put them into the folder you created in the previous step.
+    1. Create the following folder in IntelliJ under ingest-core project: `.idea/runConfigurations`.
+    2. Create `.idea/runConfigurations/Ingest_Core_Dependencies.xml`
+      ```
+      <component name="ProjectRunConfigurationManager">
+        <configuration default="false" name="Ingest-Core Dependencies" type="docker-deploy" factoryName="docker-compose.yml" activateToolWindowBeforeRun="false" server-name="Docker">
+          <deployment type="docker-compose.yml">
+            <settings>
+              <option name="envVars">
+                <list>
+                  <DockerEnvVarImpl>
+                    <option name="name" value="MONGO_URI" />
+                    <option name="value" value="mongodb://localhost:27017/admin" />
+                  </DockerEnvVarImpl>
+                  <DockerEnvVarImpl>
+                    <option name="name" value="RABBIT_HOST" />
+                    <option name="value" value="localhost" />
+                  </DockerEnvVarImpl>
+                  <DockerEnvVarImpl>
+                    <option name="name" value="RABBIT_PORT" />
+                    <option name="value" value="5672" />
+                  </DockerEnvVarImpl>
+                  <DockerEnvVarImpl>
+                    <option name="name" value="SCHEMA_BASE_URI" />
+                    <option name="value" value="https://schema.humancellatlas.org" />
+                  </DockerEnvVarImpl>
+                </list>
+              </option>
+              <option name="services">
+                <list>
+                  <option value="mongo" />
+                  <option value="rabbitmq" />
+                </list>
+              </option>
+              <option name="sourceFilePath" value="docker-compose.yml" />
+            </settings>
+          </deployment>
+          <method v="2" />
+        </configuration>
+      </component>
+      ```
+    3. Create `.idea/runConfigurations/Ingest_Core_Application.xml`
+      ```
+      <component name="ProjectRunConfigurationManager">
+      <configuration default="false" name="Ingest-Core Application" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+        <module name="ingest-core.main" />
+        <option name="SPRING_BOOT_MAIN_CLASS" value="org.humancellatlas.ingest.IngestCoreApplication" />
+        <option name="VM_PARAMETERS" value="-XX:+UseG1GC" />
+        <option name="PROGRAM_PARAMETERS" value="--spring.data.mongodb.uri=mongodb://localhost:27017/admin" />
+        <option name="ALTERNATIVE_JRE_PATH" />
+        <envs>
+          <env name="SCHEMA_BASE_URI" value="https://schema.humancellatlas.org" />
+        </envs>
+        <method v="2">
+          <option name="Make" enabled="true" />
+        </method>
+      </configuration>
+      </component>
+      ```
+    4. This will set the following environment variables:
+      - SCHEMA_BASE_URI=https://schema.humancellatlas.org/
+      - GCP_PROJECT_WHITELIST=hca-dcp-production.iam.gserviceaccount.com,human-cell-atlas-travis-test.iam.gserviceaccount.com,broad-dsde-mint-dev.iam.gserviceaccount.com,broad-dsde-mint-test.iam.gserviceaccount.com,broad-dsde-mint-staging.iam.gserviceaccount.com
+      - AUTH_ISSUER=https://login.elixir-czech.org/oidc/
+      - SVC_AUTH_AUDIENCE=https://dev.data.humancellatlas.org/
+      - USR_AUTH_AUDIENCE=https://dev.data.humancellatlas.org/
+      - GCP_JWK_PROVIDER_BASE_URL=https://www.googleapis.com/service_accounts/v1/jwk/
 
-        These are the environment variables these config files would set:
-        - SCHEMA_BASE_URI=https://schema.humancellatlas.org/
-        - GCP_PROJECT_WHITELIST=hca-dcp-production.iam.gserviceaccount.com,human-cell-atlas-travis-test.iam.gserviceaccount.com,broad-dsde-mint-dev.iam.gserviceaccount.com,broad-dsde-mint-test.iam.gserviceaccount.com,broad-dsde-mint-staging.iam.gserviceaccount.com
-        - AUTH_ISSUER=https://login.elixir-czech.org/oidc/
-        - SVC_AUTH_AUDIENCE=https://dev.data.humancellatlas.org/
-        - USR_AUTH_AUDIENCE=https://dev.data.humancellatlas.org/
-        - GCP_JWK_PROVIDER_BASE_URL=https://www.googleapis.com/service_accounts/v1/jwk/
-
-    3. Restart your IntelliJ IDEA.
+    5. Restart your IntelliJ IDEA.
 
 ### Ingest-Broker (PyCharm)
 #### Run in Docker
