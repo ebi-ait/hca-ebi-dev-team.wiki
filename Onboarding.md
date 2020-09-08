@@ -21,7 +21,7 @@
 * PyCharm Professional
 * WebStorm
 
-1. Create a JetBrains Account using @ebi.ac.uk address
+1. Create a JetBrains Account using @ebi.ac.uk address - [Register here](https://account.jetbrains.com/login)
 2. Email: [itsupport@ebi.ac.uk](mailto:itsupport@ebi.ac.uk)
 3. Ask for to be included in the “JetBrains All Products Pack”
 
