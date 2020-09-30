@@ -1,5 +1,5 @@
 # Ingest Developer Getting Started
-![Ingest Overview Diagram](https://github.com/HumanCellAtlas/ingest-central/blob/master/ingest-overview.png?raw=true)
+![Ingest Overview Diagram](https://github.com/ebi-ait/hca-ebi-dev-team/blob/master/IngestService.png?raw=true)
 ## Access
 * [ebi-ait Github organisation](https://github.com/ebi-ait) (set up 2-factor auth; install secret on machine)
     * Add developer to [hca-dev team](https://github.com/orgs/ebi-ait/teams/hca-dev)
