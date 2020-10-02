@@ -17,7 +17,7 @@ production
 
 ## Tagging latest commits
 * Quay.IO will automatically build images for tagged commits, so they can be deployed to any of our environments.
-   * You could use the git release tool (need to add to your .gitconfig).
+   * You could use the [git release tool](https://github.com/rdgoite/hca-developer-tools/blob/master/gitconfig)
    * You can also just tag builds manually
 
 ## Merging to master
